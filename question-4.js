@@ -2,7 +2,7 @@ const alphaTech = [
     { name: 'Alice', age: 23, department: 'Engineering' },
     { name: 'Bob', age: 19, department: 'Design' }
   ];
-  
+
   const betaSoft = [
     { name: 'Charlie', age: 28, department: 'Engineering' },
     { name: 'David', age: 17, department: 'Support' }
@@ -13,16 +13,18 @@ const alphaTech = [
     { name: 'Faythe', age: 18, department: 'Engineering' },
     { name: 'Grace', age: 20, department: 'Engineering' }
   ];
-  
 
-const allEmployees = alphaTech.concat(betaSoft, gammaDev);
+const allEmployees = alphaTech.map((employee)=>{return {...employee,"company":"alphaTech"}})
+                      .concat(
+                      betaSoft.map((employee)=>{return {...employee,"company":"betaSoft"}}), 
+                      gammaDev.map((employee)=>{return {...employee,"company":"gammaDev"}}));
 
 const result = allEmployees.filter((employee) => {
-  return employee.department === 'Enginering' && employee.age > 20;
+  return employee.department === 'Engineering' && employee.age >= 20;
 }).map((employee) => {
   return {
     name: employee.name,
-    company: '' 
+    company: employee.company
   };
 });
 
